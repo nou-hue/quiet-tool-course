@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --color-bg: #faf7f4;
+  --color-bg-elevated: #ffffff;
+  --color-bg-soft: #f3ebe4;
+  --color-bg-deep: #2a2320;
+  --color-fg: #2c2420;
+  --color-fg-muted: #6b5e56;
+  --color-fg-subtle: #9a8b82;
+  --color-fg-on-deep: #f7f1ec;
+  --color-border: #e8ddd4;
+  --color-border-strong: #d4c4b8;
+  --color-accent: #a66d6a;
+  --color-accent-soft: #f0e0de;
+  --color-accent-fg: #ffffff;
+  --color-success: #5c7a68;
+  --color-success-soft: #e6efe9;
+  --color-ring: #a66d6a;
+
+  --font-display: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 1.75rem;
+
+  --shadow-soft: 0 1px 2px rgb(44 36 32 / 0.04), 0 8px 24px rgb(44 36 32 / 0.06);
+  --shadow-lift: 0 2px 8px rgb(44 36 32 / 0.06), 0 16px 40px rgb(44 36 32 / 0.08);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-fg);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .prose-course h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 2rem 0 0.75rem;
+  }
+
+  .prose-course h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.35rem;
+    line-height: 1.3;
+    margin: 1.75rem 0 0.5rem;
+  }
+
+  .prose-course p {
+    margin: 0 0 1rem;
+    color: var(--color-fg);
+  }
+
+  .prose-course p.lead {
+    font-size: 1.125rem;
+    color: var(--color-fg-muted);
+  }
+
+  .prose-course ul {
+    margin: 0 0 1.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .prose-course li {
+    margin-bottom: 0.5rem;
+    color: var(--color-fg);
+  }
+
+  .prose-course strong {
+    font-weight: 600;
+    color: var(--color-fg);
+  }
+
+  .prose-course blockquote {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border-left: 2px solid var(--color-accent);
+    background: var(--color-bg-soft);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    color: var(--color-fg-muted);
+    font-style: italic;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
