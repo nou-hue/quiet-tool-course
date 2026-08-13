@@ -1,0 +1,7 @@
+# https://quiet-tool-course.vercel.app/robots.txt
+User-agent: *
+Allow: /
+
+Disallow: /api/
+
+Sitemap: https://quiet-tool-course.vercel.app/sitemap.xml
